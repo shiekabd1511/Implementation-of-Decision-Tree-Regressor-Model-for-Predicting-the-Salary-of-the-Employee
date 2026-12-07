@@ -8,27 +8,23 @@ To write a program to implement the Decision Tree Regressor Model for Predicting
 2. Anaconda – Python 3.7 Installation / Jupyter notebook
 
 ## Algorithm
-1.Import necessary libraries (pandas, sklearn, metrics, etc.).
-2.Load the dataset from CSV file into a pandas DataFrame.
-3.Explore the data using head(), info(), isnull().sum().
-4.Encode categorical features (e.g., Position) using LabelEncoder.
-5.Select features (X) - Position, Level.
-6.Select target (y) - Salary.
-7.Split dataset into training and testing sets (80%-20%).
-8.Initialize the DecisionTreeRegressor model.
-9.Train the model using training data (fit).
-10.Predict salaries for test data.
-11.Evaluate performance using R2 score.
-12'Optionally visualize the tree or print feature importances. """))
-## Program:
-```
-/*
-Program to implement the Decision Tree Regressor Model for Predicting the Salary of the Employee.
-Developed by: PRIYAN U
-RegisterNumber:212224040254
-*/
-```
+1. Import the required Python libraries.
+2. Load the Salary dataset (Salary.csv).
+3. Display the dataset information and check for missing values.
+4. Select the input feature (Level) and target variable (Salary).
+5. Split the dataset into training and testing sets.
+6. Initialize the Decision Tree Regressor model.
+7. Train the model using the training dataset.
+8. Predict employee salaries using the testing dataset.
+9. Evaluate the model using Mean Squared Error (MSE) and R2 Score.
+10. Visualize the actual and predicted salary values.
+11. Display the prediction results.
 
+## Program:
+
+### Program to implement the Decision Tree Regressor Model for Predicting the Salary of the Employee.
+### Developed by: PRIYESH S
+### RegisterNumber:  212224040256
 ```
 import pandas as pd
 import numpy as np
@@ -38,10 +34,21 @@ from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeRegressor, plot_tree
 from sklearn import metrics
 import warnings
+import os
 warnings.filterwarnings("ignore")
 
-# 1) Load dataset
-csv_path = "Salary.csv"    # <-- Change path if needed
+# 1) Load dataset or generate sample data if missing
+csv_path = "Salary.csv"
+if not os.path.exists(csv_path):
+    print(f"'{csv_path}' not found. Generating a mock salary dataset for demo purposes...")
+    # Generate a simple synthetic dataset representing Position, Level, and Salary
+    mock_data = pd.DataFrame({
+        "Position": ["Business Analyst", "Junior Consultant", "Senior Consultant", "Manager", "Country Manager", "Region Manager", "Partner", "Senior Partner", "C-level", "CEO"],
+        "Level": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+        "Salary": [45000, 50000, 60000, 80000, 110000, 150000, 200000, 300000, 500000, 1000000]
+    })
+    mock_data.to_csv(csv_path, index=False)
+
 try:
     data = pd.read_csv(csv_path)
 except FileNotFoundError:
@@ -104,12 +111,11 @@ print("\nFeature Importances:")
 display(importances)
 ```
 
-
 ## Output:
-<img width="809" height="670" alt="image" src="https://github.com/user-attachments/assets/9f3e4a10-1db6-4548-a4b4-324d8947c551" />
-<img width="1713" height="687" alt="image" src="https://github.com/user-attachments/assets/4a98fa3f-db33-4dea-8e2e-607aac12c833" />
-<img width="1131" height="817" alt="image" src="https://github.com/user-attachments/assets/c44b6487-2f02-4abe-9b0b-b9895731372f" />
 
+<img width="870" height="596" alt="image" src="https://github.com/user-attachments/assets/d4212380-7a80-4910-8cbc-b825b9f13b62" />
+<img width="1761" height="656" alt="image" src="https://github.com/user-attachments/assets/589b4ba0-579b-415d-b969-70fe7599cdff" />
+<img width="1021" height="772" alt="image" src="https://github.com/user-attachments/assets/9ce5d59a-92d9-4a8e-a47a-ff510b3ffa12" />
 
 
 ## Result:
